@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Eye,
   EyeOff,
@@ -14,6 +15,7 @@ import {
 import { DATASET_CATALOG } from '@/data/catalog';
 import { ALL_ADMIN_REGIONS } from '@/data/indonesiaAdmin';
 import { useMapStore } from '@/stores/mapStore';
+import { loadDemoPoints } from '@/features/demo/demoData';
 
 type LeftTab = 'layers' | 'catalog' | 'admin';
 
@@ -25,6 +27,7 @@ export function ExploreLeftPanel({ onClose }: ExploreLeftPanelProps) {
   const [activeTab, setActiveTab] = useState<LeftTab>('layers');
   const [adminFilter, setAdminFilter] = useState('');
   const [catalogFilter, setCatalogFilter] = useState('');
+  const [demoLoading, setDemoLoading] = useState(false);
 
   const layers = useMapStore((s) => s.layers);
   const toggleLayerVisibility = useMapStore((s) => s.toggleLayerVisibility);
@@ -41,6 +44,7 @@ export function ExploreLeftPanel({ onClose }: ExploreLeftPanelProps) {
     () => [...layers].sort((a, b) => b.order - a.order),
     [layers]
   );
+  const hasUserData = layers.some((l) => l.category === 'user');
 
   const filteredRegions = useMemo(() => {
     const q = adminFilter.trim().toLowerCase();
@@ -65,7 +69,7 @@ export function ExploreLeftPanel({ onClose }: ExploreLeftPanelProps) {
   }, [catalogFilter]);
 
   return (
-    <aside className="absolute top-3 left-3 bottom-10 w-[260px] z-20 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-xl shadow-lg flex flex-col overflow-hidden">
+    <aside className="absolute top-3 left-3 max-h-[calc(100%-3.5rem)] w-[260px] z-20 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-xl shadow-lg flex flex-col overflow-hidden">
       <div className="flex items-center justify-between px-2.5 pt-2 pb-1.5 border-b border-slate-100 shrink-0">
         <div className="grid grid-cols-3 gap-0.5 bg-slate-100 p-0.5 rounded-lg flex-1 mr-1.5">
           <button
@@ -115,9 +119,37 @@ export function ExploreLeftPanel({ onClose }: ExploreLeftPanelProps) {
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto geo-scroll p-2.5 min-h-0">
+      <div className="flex-auto overflow-y-auto geo-scroll p-2.5 min-h-0">
         {activeTab === 'layers' && (
           <div className="space-y-2">
+            {!hasUserData && (
+              <div className="border border-dashed border-slate-300 rounded-lg p-3 space-y-2">
+                <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                  Belum ada data Anda di peta. Unggah file, atau muat titik contoh untuk
+                  mencoba.
+                </p>
+                <div className="flex gap-1.5">
+                  <Link
+                    to="/upload"
+                    className="flex-1 text-center px-2 py-1.5 rounded-md text-[11px] font-medium bg-slate-900 text-white hover:bg-slate-800"
+                  >
+                    Unggah file
+                  </Link>
+                  <button
+                    type="button"
+                    disabled={demoLoading}
+                    onClick={async () => {
+                      setDemoLoading(true);
+                      await loadDemoPoints();
+                      setDemoLoading(false);
+                    }}
+                    className="flex-1 px-2 py-1.5 rounded-md text-[11px] font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                  >
+                    {demoLoading ? 'Memuat…' : 'Data contoh'}
+                  </button>
+                </div>
+              </div>
+            )}
             {sortedLayers.map((layer, index) => (
               <div
                 key={layer.id}

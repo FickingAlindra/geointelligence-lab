@@ -1,13 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PanelLeftOpen, PanelRightOpen } from 'lucide-react';
 import { ExploreLeftPanel } from '@/components/panels/ExploreLeftPanel';
 import { ExploreRightPanel } from '@/components/panels/ExploreRightPanel';
 import { MapCanvas } from '@/components/map/MapCanvas';
 import { MapBottomBar } from '@/components/map/MapBottomBar';
+import { useMapStore } from '@/stores/mapStore';
 
 export function ExplorePage() {
   const [leftOpen, setLeftOpen] = useState(true);
-  const [rightOpen, setRightOpen] = useState(true);
+  // Panel kanan baru dibuka ketika ada yang perlu ditampilkan (objek diklik atau
+  // wilayah dipilih), supaya peta tidak tertutup panel kosong.
+  const [rightOpen, setRightOpen] = useState(false);
+  const identifiedFeature = useMapStore((s) => s.identifiedFeature);
+  const selectedRegion = useMapStore((s) => s.selectedRegion);
+
+  useEffect(() => {
+    if (identifiedFeature || selectedRegion) setRightOpen(true);
+  }, [identifiedFeature, selectedRegion]);
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-hidden">

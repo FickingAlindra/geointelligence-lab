@@ -161,6 +161,18 @@ export function UploadPage() {
           </div>
         </label>
 
+        <p className="text-xs text-slate-500 -mt-3">
+          Belum punya file untuk dicoba?{' '}
+          <a
+            href="/data/demo/titik-survei-contoh.csv"
+            download
+            className="font-medium text-teal-700 hover:underline"
+          >
+            Unduh contoh CSV
+          </a>{' '}
+          (10 titik fiktif di Sleman), lalu seret file itu ke kotak di atas.
+        </p>
+
         {errorMsg && (
           <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3.5 text-xs flex items-center gap-2">
             <XCircle className="w-4 h-4 shrink-0" />
@@ -264,7 +276,7 @@ export function UploadPage() {
                   className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-teal-600 text-white hover:bg-teal-700 transition-colors"
                 >
                   <MapIcon className="w-3.5 h-3.5" />
-                  <span>Tampilkan di Peta Explore</span>
+                  <span>Tampilkan di Peta</span>
                 </button>
               )}
             </div>

@@ -9,7 +9,7 @@ import { TutorialModal } from '@/components/common/TutorialModal';
 
 const TOC = [
   { id: 'mulai', label: 'Sebelum mulai' },
-  { id: 'tampilan', label: 'Mengenal layar Explore' },
+  { id: 'tampilan', label: 'Mengenal layar Peta' },
   { id: 'cari', label: 'Mencari wilayah & koordinat' },
   { id: 'layer', label: 'Layer & basemap' },
   { id: 'ukur', label: 'Mengukur jarak & luas' },
@@ -327,20 +327,20 @@ export function GuidePage() {
             <Table
               head={['Menu', 'Fungsi']}
               rows={[
-                [<Ui>Explore</Ui>, 'Peta utama: cari wilayah, atur layer, ukur, klik objek untuk melihat atribut.'],
-                [<Ui>Analyze</Ui>, 'Buffer, luas & panjang, dissolve, filter atribut, indeks spektral, dan MCE.'],
-                [<Ui>Compare</Ui>, 'Dua peta berdampingan yang bergerak bersamaan, plus perbandingan luas provinsi.'],
-                [<Ui>Data</Ui>, 'Katalog sumber data nasional dan global beserta lisensinya.'],
-                [<Ui>Upload</Ui>, 'Membaca Shapefile (ZIP), GeoJSON, CSV, dan GeoTIFF dari komputer Anda.'],
-                [<Ui>Report</Ui>, 'Laporan hasil analisis, bisa diekspor ke CSV, GeoJSON, dan PDF.'],
-                [<Ui>Docs</Ui>, 'Catatan teknis singkat: sistem koordinat dan rumus indeks.'],
+                ['Logo (Beranda)', 'Penjelasan singkat aplikasi dan empat demo dengan data contoh.'],
+                [<Ui>Peta</Ui>, 'Peta utama: cari wilayah, atur layer, ukur, klik objek untuk melihat atribut.'],
+                [<Ui>Unggah</Ui>, 'Membaca Shapefile (ZIP), GeoJSON, CSV, dan GeoTIFF dari komputer Anda.'],
+                [<Ui>Analisis</Ui>, 'Tab Vektor (buffer, luas, dissolve, filter), Indeks Citra, dan Kesesuaian Lahan.'],
+                [<Ui>Laporan</Ui>, 'Laporan hasil analisis, bisa diekspor ke CSV, GeoJSON, dan PDF.'],
+                [<Ui>Bandingkan</Ui>, 'Dua peta berdampingan yang bergerak bersamaan, plus perbandingan luas provinsi.'],
+                [<Ui>Katalog</Ui>, 'Sumber data nasional dan global beserta lisensinya.'],
               ]}
             />
           </Section>
 
           {/* 2 ------------------------------------------------------------- */}
-          <Section id="tampilan" no={2} title="Mengenal layar Explore">
-            <P>Halaman Explore terbagi menjadi enam bagian:</P>
+          <Section id="tampilan" no={2} title="Mengenal layar Peta">
+            <P>Halaman Peta terbagi menjadi enam bagian:</P>
             <Table
               head={['Bagian', 'Letak', 'Isi']}
               rows={[
@@ -365,7 +365,8 @@ export function GuidePage() {
                   'Kanan atas',
                   <>
                     Tiga tab: <Ui>Inspeksi</Ui>, <Ui>Metadata</Ui>, <Ui>Legenda</Ui>. Panel
-                    ini hanya muncul pada layar selebar 768 px ke atas.
+                    ini tertutup di awal dan terbuka sendiri ketika Anda mengklik objek atau
+                    memilih wilayah. Hanya tersedia pada layar selebar 768 px ke atas.
                   </>,
                 ],
                 ['Kontrol peta', 'Kanan bawah & kiri bawah', 'Tombol zoom, kompas, dan skala batang metrik.'],
@@ -408,7 +409,7 @@ export function GuidePage() {
                 <>
                   Klik salah satu hasil, atau tekan <b>Enter</b> untuk memilih hasil teratas.
                   Peta terbang ke wilayah itu. Jika Anda sedang di menu lain, aplikasi otomatis
-                  pindah ke Explore.
+                  pindah ke Peta.
                 </>,
               ]}
             />
@@ -458,10 +459,10 @@ export function GuidePage() {
           <Section id="layer" no={4} title="Layer dan basemap">
             <H3>Panel Layer</H3>
             <P>
-              Saat pertama dibuka hanya ada satu layer, <b>Batas Provinsi (Skala Nasional)</b>,
-              dan layer ini <b>tersembunyi</b>. Klik ikon mata atau namanya untuk
-              menampilkannya. Layer hasil unggahan dan hasil analisis akan ditambahkan ke daftar
-              yang sama.
+              Saat pertama dibuka hanya ada satu layer, <b>Batas Provinsi (Skala Nasional)</b>.
+              Di atasnya ada kotak <Ui>Unggah file</Ui> dan <Ui>Data contoh</Ui> untuk
+              menambahkan data; kotak ini hilang setelah ada data Anda di peta. Layer hasil
+              unggahan dan hasil analisis ditambahkan ke daftar yang sama.
             </P>
             <Table
               head={['Kontrol', 'Fungsi']}
@@ -590,7 +591,8 @@ export function GuidePage() {
             <Steps
               items={[
                 <>
-                  Buka menu <Ui>Upload</Ui>.
+                  Buka menu <Ui>Unggah</Ui>. Jika belum punya file, klik{' '}
+                  <Ui>Unduh contoh CSV</Ui> di bawah kotak unggah untuk mendapat 10 titik fiktif.
                 </>,
                 'Seret file ke kotak bergaris putus-putus, atau klik kotak itu untuk memilih file. Satu file sekali proses; jika Anda menyeret beberapa file sekaligus, hanya yang pertama yang dibaca.',
                 <>
@@ -603,14 +605,14 @@ export function GuidePage() {
                   pertama).
                 </>,
                 <>
-                  Klik <Ui>Tampilkan di Peta Explore</Ui>. Data menjadi layer baru bernama sesuai
-                  nama file, peta diperbesar ke cakupannya, dan Anda dibawa ke Explore.
+                  Klik <Ui>Tampilkan di Peta</Ui>. Data menjadi layer baru bernama sesuai nama
+                  file, peta diperbesar ke cakupannya, dan Anda dibawa ke halaman Peta.
                 </>,
               ]}
             />
             <P>
               Mengunggah file dengan nama yang sama menimpa entri sebelumnya, dan menekan{' '}
-              <Ui>Tampilkan di Peta Explore</Ui> lagi akan memperbarui layer yang sudah ada,
+              <Ui>Tampilkan di Peta</Ui> lagi akan memperbarui layer yang sudah ada,
               bukan membuat layer ganda.
             </P>
 
@@ -686,27 +688,27 @@ export function GuidePage() {
 
             <H3>GeoTIFF (.tif / .tiff)</H3>
             <P>
-              Untuk GeoTIFF, menu Upload hanya membaca metadata: dimensi piksel, jumlah band,
+              Untuk GeoTIFF, menu Unggah hanya membaca metadata: dimensi piksel, jumlah band,
               nilai NoData, kotak batas, dan kode EPSG. Raster <b>belum bisa ditampilkan di
-              peta</b>, sehingga tombol <Ui>Tampilkan di Peta Explore</Ui> tidak muncul. Gunakan
+              peta</b>, sehingga tombol <Ui>Tampilkan di Peta</Ui> tidak muncul. Gunakan
               menu ini untuk memeriksa file sebelum dipakai di analisis indeks spektral.
             </P>
           </Section>
 
           {/* 8 ------------------------------------------------------------- */}
-          <Section id="vektor" no={8} title="Analisis vektor (Custom Spatial dan Urban)">
+          <Section id="vektor" no={8} title="Analisis vektor">
             <P>
-              Buka <Ui>Analyze</Ui>, lalu pilih <Ui>Custom Spatial</Ui> atau <Ui>Urban</Ui>.
-              Keduanya menjalankan empat operasi yang sama; bedanya hanya label modul pada
-              laporan. Perhitungan berjalan di Web Worker, jadi halaman tetap bisa digulir
-              selama proses.
+              Buka <Ui>Analisis</Ui>, tab <Ui>Vektor</Ui>. Perhitungan berjalan di Web Worker,
+              jadi halaman tetap bisa digulir selama proses. Jika belum ada data, tombol{' '}
+              <Ui>Muat data contoh</Ui> di area kanan memuat 10 titik survei fiktif dan
+              langsung memilihnya dengan radius buffer 1 km.
             </P>
             <Steps
               items={[
                 <>
                   Pilih layer di <Ui>Dataset Vektor Input</Ui>. Isinya semua layer vektor di
                   panel Layer: unggahan, hasil analisis sebelumnya, dan batas provinsi (setelah
-                  peta Explore pernah dibuka).
+                  halaman Peta pernah dibuka).
                 </>,
                 <>
                   Pilih <Ui>Metode Analisis</Ui> dan isi parameternya (lihat tabel).
@@ -717,7 +719,7 @@ export function GuidePage() {
                 </>,
                 <>
                   Lanjutkan dengan salah satu tombol hasil: <Ui>Tampilkan di Peta</Ui>{' '}
-                  (menambah layer "Hasil …" lalu pindah ke Explore), <Ui>GeoJSON</Ui> (mengunduh
+                  (menambah layer "Hasil …" lalu pindah ke Peta), <Ui>GeoJSON</Ui> (mengunduh
                   file <C>geolab-&lt;metode&gt;.geojson</C>), atau <Ui>Buat Laporan</Ui>.
                 </>,
               ]}
@@ -755,7 +757,7 @@ export function GuidePage() {
                   </>,
                   <>
                     Nama kolom harus persis termasuk huruf besar-kecil (lihat di pratinjau
-                    Upload). Nilai dicocokkan sebagai "mengandung" dan tidak peka huruf besar:{' '}
+                    Unggah). Nilai dicocokkan sebagai "mengandung" dan tidak peka huruf besar:{' '}
                     <C>sleman</C> cocok dengan "Kabupaten Sleman". Filter angka bekerja sebagai
                     teks, jadi <C>1</C> juga cocok dengan 10, 21, dan seterusnya. Jika Kolom
                     kosong, semua objek lolos.
@@ -766,7 +768,7 @@ export function GuidePage() {
           </Section>
 
           {/* 9 ------------------------------------------------------------- */}
-          <Section id="indeks" no={9} title="Indeks spektral dari GeoTIFF (Plantation)">
+          <Section id="indeks" no={9} title="Indeks spektral dari GeoTIFF">
             <P>
               Modul ini menghitung indeks beda ternormalisasi dari dua file GeoTIFF band
               tunggal dengan rumus <C>(A − B) / (A + B)</C>. Urutan file menentukan hasil:
@@ -785,7 +787,7 @@ export function GuidePage() {
             <Steps
               items={[
                 <>
-                  Buka <Ui>Analyze</Ui> → <Ui>Plantation</Ui>.
+                  Buka <Ui>Analisis</Ui> → tab <Ui>Indeks Citra</Ui>.
                 </>,
                 <>
                   Pilih <Ui>Indeks Spektral</Ui>.
@@ -854,7 +856,7 @@ export function GuidePage() {
           {/* 10 ------------------------------------------------------------ */}
           <Section id="mce" no={10} title="Kesesuaian lahan (Land MCE)">
             <P>
-              Modul <Ui>Land (MCE)</Ui> menghitung skor kesesuaian dengan penjumlahan terbobot:
+              Tab <Ui>Kesesuaian Lahan</Ui> di menu Analisis menghitung skor kesesuaian dengan penjumlahan terbobot:
             </P>
             <CodeBlock>{`S = Σ (wᵢ × xᵢ)        wᵢ = bobotᵢ / Σ bobot`}</CodeBlock>
             <P>
@@ -871,7 +873,7 @@ export function GuidePage() {
             <Steps
               items={[
                 <>
-                  Buka <Ui>Analyze</Ui> → <Ui>Land (MCE)</Ui>.
+                  Buka <Ui>Analisis</Ui> → tab <Ui>Kesesuaian Lahan</Ui>.
                 </>,
                 <>
                   Isi <Ui>Bobot</Ui> dan <Ui>Skor (0-100)</Ui> untuk lima parameter: Kemiringan
@@ -914,11 +916,11 @@ export function GuidePage() {
           </Section>
 
           {/* 11 ------------------------------------------------------------ */}
-          <Section id="compare" no={11} title="Membandingkan dua peta (Compare)">
+          <Section id="compare" no={11} title="Membandingkan dua peta">
             <Steps
               items={[
                 <>
-                  Buka <Ui>Compare</Ui>. Peta kiri awalnya Topo dan peta kanan Satellite,
+                  Buka <Ui>Bandingkan</Ui>. Peta kiri awalnya Topo dan peta kanan Satellite,
                   keduanya berpusat di Yogyakarta.
                 </>,
                 <>
@@ -937,7 +939,7 @@ export function GuidePage() {
                 'Memilih provinsi pertama menerbangkan kedua peta ke provinsi itu. Provinsi kedua hanya mengubah angka perbandingan.',
                 'Luas dihitung dari poligon geoBoundaries yang sudah digeneralisasi, sehingga akan berbeda dari angka resmi BPS atau Kemendagri. Gunakan untuk perbandingan relatif.',
                 'Papua Selatan, Papua Tengah, dan Papua Pegunungan memakai poligon Papua lama, sedangkan Papua Barat Daya memakai poligon Papua Barat lama. Membandingkan provinsi-provinsi itu akan memberi luas yang sama.',
-                'Layer unggahan dan hasil analisis belum ditampilkan di Compare; yang dibandingkan hanya basemap.',
+                'Layer unggahan dan hasil analisis belum ditampilkan di halaman Bandingkan; yang dibandingkan hanya basemap.',
               ]}
             />
           </Section>
@@ -945,9 +947,9 @@ export function GuidePage() {
           {/* 12 ------------------------------------------------------------ */}
           <Section id="laporan" no={12} title="Laporan dan ekspor">
             <P>
-              Laporan dibuat dari tombol <Ui>Buat Laporan</Ui> di setiap modul Analyze. Setiap
+              Laporan dibuat dari tombol <Ui>Buat Laporan</Ui> di setiap tab Analisis. Setiap
               klik membuat laporan baru, jadi hindari menekannya berkali-kali untuk hasil yang
-              sama. Buka menu <Ui>Report</Ui> untuk melihatnya; jika ada lebih dari satu,
+              sama. Buka menu <Ui>Laporan</Ui> untuk melihatnya; jika ada lebih dari satu,
               pilih lewat tombol judul di bagian atas.
             </P>
             <P>
@@ -967,7 +969,7 @@ export function GuidePage() {
           {/* 13 ------------------------------------------------------------ */}
           <Section id="katalog" no={13} title="Katalog dataset">
             <P>
-              Menu <Ui>Data</Ui> (dan tab <Ui>Katalog</Ui> di panel kiri Explore) berisi
+              Menu <Ui>Katalog</Ui> (dan tab <Ui>Katalog</Ui> di panel kiri halaman Peta) berisi
               metadata sumber data seperti BIG Ina-Geoportal, Sentinel-2 L2A, Sentinel-1 GRD,
               ESA WorldCover, GHSL, OpenStreetMap Geofabrik, dan DEM SRTM/Copernicus. Gunakan
               kotak <Ui>Cari dataset...</Ui> dan tombol kategori (Administrasi, Citra, Tutupan
@@ -976,7 +978,7 @@ export function GuidePage() {
             <P>
               Katalog adalah daftar rujukan, bukan layer siap pakai. Untuk memakai datanya,
               ikuti tautan <Ui>Sumber</Ui>, unduh dan potong ke area kajian, ubah ke EPSG:4326,
-              lalu unggah lewat menu Upload. Periksa kolom lisensi sebelum memakai data untuk
+              lalu unggah lewat menu Unggah. Periksa kolom lisensi sebelum memakai data untuk
               publikasi atau keperluan komersial.
             </P>
           </Section>
@@ -986,6 +988,8 @@ export function GuidePage() {
             <P>
               Kasus: Anda punya daftar titik sampel lapangan di Sleman dan ingin tahu luas total
               area dalam radius 1 km dari titik-titik itu, lalu menyimpannya sebagai laporan.
+              Untuk mencobanya tanpa data sendiri, pakai file <C>titik-survei-contoh.csv</C>{' '}
+              dari tautan <Ui>Unduh contoh CSV</Ui> di menu Unggah.
             </P>
             <Steps
               items={[
@@ -995,15 +999,15 @@ export function GuidePage() {
                   desimalnya titik.
                 </>,
                 <>
-                  <Ui>Upload</Ui> → seret file. Cocokkan <Ui>Jumlah Fitur</Ui> dengan jumlah
+                  <Ui>Unggah</Ui> → seret file. Cocokkan <Ui>Jumlah Fitur</Ui> dengan jumlah
                   baris data. Jika ada peringatan "baris dilewati", perbaiki CSV-nya dulu.
                 </>,
                 <>
-                  <Ui>Tampilkan di Peta Explore</Ui>. Pastikan titik jatuh di Sleman. Klik satu
+                  <Ui>Tampilkan di Peta</Ui>. Pastikan titik jatuh di Sleman. Klik satu
                   titik untuk memeriksa atributnya.
                 </>,
                 <>
-                  <Ui>Analyze</Ui> → <Ui>Custom Spatial</Ui>. Dataset: file CSV Anda. Metode:{' '}
+                  <Ui>Analisis</Ui> → tab <Ui>Vektor</Ui>. Dataset: file CSV Anda. Metode:{' '}
                   <Ui>Buffer (Radius Geodesik)</Ui>, radius <C>1</C>. <Ui>Jalankan Analisis</Ui>.
                 </>,
                 <>
@@ -1012,7 +1016,7 @@ export function GuidePage() {
                   ini masih menghitung area tumpang tindih dua kali.
                 </>,
                 <>
-                  Kembali ke <Ui>Analyze</Ui>. Dataset: "Hasil buffer (…)". Metode:{' '}
+                  Kembali ke <Ui>Analisis</Ui>. Dataset: "Hasil buffer (…)". Metode:{' '}
                   <Ui>Dissolve Poligon</Ui>. <Ui>Jalankan Analisis</Ui>. <Ui>Total Luas</Ui>{' '}
                   sekarang adalah luas gabungan tanpa tumpang tindih.
                 </>,
@@ -1020,7 +1024,7 @@ export function GuidePage() {
                   Klik <Ui>GeoJSON</Ui> untuk menyimpan poligonnya, lalu <Ui>Buat Laporan</Ui>.
                 </>,
                 <>
-                  Buka <Ui>Report</Ui> → <Ui>PDF</Ui>. Simpan semua file sebelum menutup tab.
+                  Buka <Ui>Laporan</Ui> → <Ui>PDF</Ui>. Simpan semua file sebelum menutup tab.
                 </>,
               ]}
             />
@@ -1038,7 +1042,7 @@ export function GuidePage() {
                 ],
                 [
                   'Batas provinsi tidak muncul',
-                  'Layer masih tersembunyi, atau zoom di atas 9.',
+                  'Layer disembunyikan lewat ikon mata, atau zoom di atas 9.',
                   'Klik ikon mata di panel Layer; perkecil peta sampai Z di bawah 9.',
                 ],
                 [
@@ -1082,7 +1086,7 @@ export function GuidePage() {
                   'Ekspor ulang ke EPSG:4326. Untuk CSV, periksa kolom lat berisi angka sekitar −11 sampai 6 di Indonesia.',
                 ],
                 [
-                  '"Layer vektor belum tersedia…" di Analyze',
+                  '"Layer vektor belum tersedia…" di Analisis',
                   'Belum ada layer vektor; batas provinsi baru dimuat saat tombol ditekan.',
                   'Unggah data dulu, atau tekan Jalankan Analisis sekali lagi.',
                 ],
@@ -1113,7 +1117,7 @@ export function GuidePage() {
                 'Batas provinsi: 34 poligon geoBoundaries sebelum pemekaran Papua, bukan data resmi BIG. Batas kabupaten/kota belum tersedia.',
                 'Pencarian nama: 38 provinsi, 10 kabupaten/kota, dan 2 kecamatan.',
                 'GeoTIFF unggahan dan raster hasil indeks belum bisa ditampilkan di peta.',
-                'Pemilih CRS di menu Upload belum mereproyeksi data.',
+                'Pemilih CRS di menu Unggah belum mereproyeksi data.',
                 'Analisis vektor bekerja pada satu layer. Clip, intersect, union, dan spatial join antar-dua layer belum ada.',
                 'MCE menilai satu unit lahan dengan skor yang diisi manual.',
                 'Tidak ada penyimpanan: data hilang saat halaman dimuat ulang.',

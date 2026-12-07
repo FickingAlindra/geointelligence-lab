@@ -9,6 +9,10 @@ Indonesia-wide Geospatial Intelligence & Decision Support Platform — a browser
 ## 1. Current Implementation Status
 
 ### Implemented Modules
+- **Beranda (`src/features/home/HomePage.tsx`, route `/`)**:
+  - Plain-language explanation of what the app does, four one-click demos, workflow, and an honest "fits / not yet" list.
+  - Demo data: `public/data/demo/titik-survei-contoh.geojson` and `.csv` (10 fictitious survey points near Depok, Sleman), loaded through `src/features/demo/demoData.ts`. `/analyze?demo=buffer` preselects the demo layer with a 1 km buffer; `/analyze?modul=lahan` opens the MCE tab.
+- **Navigation**: Indonesian labels in workflow order (Peta, Unggah, Analisis, Laporan, Bandingkan, Katalog), defined once in `src/components/layout/navItems.ts`. `/docs` is linked from the guide instead of the top bar.
 - **Explore (`src/features/explore/ExplorePage.tsx`)**:
   - Full-bleed MapLibre GL JS canvas centered on Indonesia with floating collapsible panels (`ExploreLeftPanel`, `ExploreRightPanel`).
   - Watermark-free Esri basemaps (`Light Gray`, `Streets`, `Topo`, `Satellite`) in `src/data/basemaps.ts`.

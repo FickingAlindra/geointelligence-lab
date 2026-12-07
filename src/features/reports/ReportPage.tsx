@@ -108,14 +108,14 @@ export function ReportPage() {
             Belum Ada Laporan Analisis
           </h1>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Jalankan analisis di modul Analyze lalu klik <strong>Buat Laporan</strong> untuk
+            Jalankan analisis di menu Analisis lalu klik <strong>Buat Laporan</strong> untuk
             menyusun laporan terstruktur dan mengekspornya ke CSV, GeoJSON, atau PDF.
           </p>
           <Link
             to="/analyze"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800"
           >
-            <span>Buka Analyze</span>
+            <span>Buka Analisis</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

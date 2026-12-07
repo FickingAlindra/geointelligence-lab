@@ -52,7 +52,7 @@ const STEPS = [
     summary:
       'Klik titik atau objek vektor di peta untuk membaca atributnya pada panel kanan, atau buka tab Metadata untuk memeriksa sumber & lisensi.',
     tips: [
-      'Buka menu Data di navigasi atas untuk menjelajahi seluruh katalog dataset nasional & global.',
+      'Buka menu Katalog di navigasi atas untuk menjelajahi seluruh katalog dataset nasional & global.',
       'Setiap dataset mencantumkan resolusi, CRS, serta batasan penggunaannya.',
     ],
   },

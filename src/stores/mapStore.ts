@@ -88,7 +88,7 @@ export const useMapStore = create<MapStoreState>((set, get) => ({
                 datasetId: 'id-admin-reference',
                 name: 'Batas Provinsi (Skala Nasional)',
                 category: 'administrative' as const,
-                visible: false,
+                visible: true,
                 opacity: 0.75,
                 order: 1,
                 sourceType: 'geojson' as const,

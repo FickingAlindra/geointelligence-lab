@@ -1,15 +1,6 @@
 import { Outlet, NavLink } from 'react-router-dom';
 import { Header } from './Header';
-
-const MOBILE_NAV = [
-  { to: '/explore', label: 'Explore' },
-  { to: '/analyze', label: 'Analyze' },
-  { to: '/compare', label: 'Compare' },
-  { to: '/data', label: 'Data' },
-  { to: '/upload', label: 'Upload' },
-  { to: '/report', label: 'Report' },
-  { to: '/docs', label: 'Docs' },
-];
+import { NAV_ITEMS } from './navItems';
 
 export function AppLayout() {
   return (
@@ -19,7 +10,7 @@ export function AppLayout() {
         className="lg:hidden flex items-center gap-1 px-3 py-1.5 bg-slate-50 border-b border-slate-200 overflow-x-auto"
         aria-label="Mobile navigation"
       >
-        {MOBILE_NAV.map((item) => (
+        {NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}

@@ -1,0 +1,165 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-01",
+    "name": "Titik Survei 01",
+    "jenis_lahan": "sawah",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.38,
+     -7.76
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-02",
+    "name": "Titik Survei 02",
+    "jenis_lahan": "permukiman",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.39,
+     -7.765
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-03",
+    "name": "Titik Survei 03",
+    "jenis_lahan": "permukiman",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.395,
+     -7.755
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-04",
+    "name": "Titik Survei 04",
+    "jenis_lahan": "sawah",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.385,
+     -7.748
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-05",
+    "name": "Titik Survei 05",
+    "jenis_lahan": "kebun campur",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.405,
+     -7.77
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-06",
+    "name": "Titik Survei 06",
+    "jenis_lahan": "sawah",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.4,
+     -7.74
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-07",
+    "name": "Titik Survei 07",
+    "jenis_lahan": "kebun campur",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.37,
+     -7.735
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-08",
+    "name": "Titik Survei 08",
+    "jenis_lahan": "permukiman",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.375,
+     -7.78
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-09",
+    "name": "Titik Survei 09",
+    "jenis_lahan": "sawah",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.415,
+     -7.725
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "TS-10",
+    "name": "Titik Survei 10",
+    "jenis_lahan": "kebun campur",
+    "keterangan": "Data contoh fiktif untuk demo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.42,
+     -7.752
+    ]
+   }
+  }
+ ]
+}

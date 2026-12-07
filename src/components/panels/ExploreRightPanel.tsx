@@ -29,7 +29,7 @@ export function ExploreRightPanel({ onClose }: ExploreRightPanelProps) {
   );
 
   return (
-    <aside className="hidden md:flex absolute top-3 right-3 bottom-24 w-[272px] z-20 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-xl shadow-lg flex-col overflow-hidden">
+    <aside className="hidden md:flex absolute top-3 right-3 max-h-[calc(100%-7rem)] w-[272px] z-20 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-xl shadow-lg flex-col overflow-hidden">
       <div className="flex items-center justify-between px-2.5 pt-2 pb-1.5 border-b border-slate-100 shrink-0">
         <div className="grid grid-cols-3 gap-0.5 bg-slate-100 p-0.5 rounded-lg flex-1 mr-1.5">
           <button
@@ -79,7 +79,7 @@ export function ExploreRightPanel({ onClose }: ExploreRightPanelProps) {
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto geo-scroll p-3 min-h-0 space-y-3">
+      <div className="flex-auto overflow-y-auto geo-scroll p-3 min-h-0 space-y-3">
         {rightPanelTab === 'inspect' && (
           <>
             <section className="space-y-1.5">

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import * as turf from '@turf/turf';
 import {
   BarChart,
@@ -27,8 +27,41 @@ import {
   type SpectralIndexResult,
 } from '@/engines/indices/remoteSensing';
 import { fromArrayBuffer } from 'geotiff';
+import { DEMO_LAYER_ID, loadDemoPoints } from '@/features/demo/demoData';
 
 type AnalyzeSubmodule = 'custom' | 'urban' | 'plantation' | 'land';
+
+const SUBMODULE_TABS: [AnalyzeSubmodule, string][] = [
+  ['custom', 'Vektor'],
+  ['plantation', 'Indeks Citra'],
+  ['land', 'Kesesuaian Lahan'],
+];
+
+const SUBMODULE_INFO: Record<AnalyzeSubmodule, { title: string; body: string }> = {
+  custom: {
+    title: 'Analisis vektor',
+    body: 'Buffer, luas dan panjang, dissolve, atau filter atribut pada satu layer titik, garis, atau poligon. Hasilnya bisa ditampilkan di peta, diunduh sebagai GeoJSON, atau dijadikan laporan.',
+  },
+  urban: {
+    title: 'Analisis vektor',
+    body: 'Buffer, luas dan panjang, dissolve, atau filter atribut pada satu layer.',
+  },
+  plantation: {
+    title: 'Indeks citra',
+    body: 'Menghitung NDVI, NDMI, NDRE, NDBI, atau NDWI dari dua GeoTIFF band tunggal yang segrid, lalu menampilkan statistik dan histogramnya. Contoh: Band A = B8 (NIR), Band B = B4 (merah) untuk NDVI Sentinel-2.',
+  },
+  land: {
+    title: 'Kesesuaian lahan (MCE)',
+    body: 'Kalkulator penjumlahan terbobot untuk satu unit lahan. Isi bobot dan skor 0–100 tiap parameter; bobot dinormalkan otomatis. Skor 75 ke atas = S1, 55 = S2, 35 = S3, di bawahnya N.',
+  },
+};
+
+function initialSubmodule(params: URLSearchParams): AnalyzeSubmodule {
+  const modul = params.get('modul');
+  if (modul === 'lahan') return 'land';
+  if (modul === 'citra') return 'plantation';
+  return 'custom';
+}
 
 export function AnalyzePage() {
   const navigate = useNavigate();
@@ -38,12 +71,20 @@ export function AnalyzePage() {
   const loadProvincePolygons = useMapStore((s) => s.loadProvincePolygons);
   const addReport = useAnalysisStore((s) => s.addReport);
 
-  const [submodule, setSubmodule] = useState<AnalyzeSubmodule>('custom');
-  const [selectedLayerId, setSelectedLayerId] = useState<string>('');
+  const [searchParams] = useSearchParams();
+  const isBufferDemo = searchParams.get('demo') === 'buffer';
+
+  const [submodule, setSubmodule] = useState<AnalyzeSubmodule>(() =>
+    initialSubmodule(searchParams)
+  );
+  const [selectedLayerId, setSelectedLayerId] = useState<string>(
+    isBufferDemo ? DEMO_LAYER_ID : ''
+  );
   const [vectorOp, setVectorOp] = useState<VectorOperationType>('buffer');
-  const [bufferKm, setBufferKm] = useState<number>(5);
-  const [filterKey, setFilterKey] = useState<string>('Propinsi');
-  const [filterValue, setFilterValue] = useState<string>('JAWA');
+  const [bufferKm, setBufferKm] = useState<number>(isBufferDemo ? 1 : 5);
+  const [filterKey, setFilterKey] = useState<string>('');
+  const [filterValue, setFilterValue] = useState<string>('');
+  const [demoLoading, setDemoLoading] = useState(false);
   const [running, setRunning] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -69,12 +110,27 @@ export function AnalyzePage() {
     () => layers.filter((l) => l.sourceType === 'geojson' && l.data),
     [layers]
   );
+  const hasUserVector = vectorLayers.some((l) => l.category === 'user');
+
+  const handleLoadDemo = async () => {
+    setDemoLoading(true);
+    const ok = await loadDemoPoints({ fly: false });
+    setDemoLoading(false);
+    if (ok) {
+      setSelectedLayerId(DEMO_LAYER_ID);
+      setVectorOp('buffer');
+      setBufferKm(1);
+    } else {
+      setErrorMsg('Data contoh gagal dimuat. Periksa koneksi lalu coba lagi.');
+    }
+  };
 
   const activeLayer = useMemo(() => {
+    const fallback = vectorLayers.find((l) => l.category === 'user') ?? vectorLayers[0];
     if (selectedLayerId) {
-      return vectorLayers.find((l) => l.id === selectedLayerId) ?? vectorLayers[0];
+      return vectorLayers.find((l) => l.id === selectedLayerId) ?? fallback;
     }
-    return vectorLayers[0];
+    return fallback;
   }, [vectorLayers, selectedLayerId]);
 
   const handleRunVectorWorker = async () => {
@@ -315,16 +371,9 @@ export function AnalyzePage() {
       {/* Left Panel: Module & Parameters */}
       <aside className="w-full md:w-80 shrink-0 bg-white border-b md:border-b-0 md:border-r border-slate-200 p-4 overflow-y-auto geo-scroll space-y-4">
         <div>
-          <h1 className="text-sm font-semibold text-slate-900">Workspace Analisis</h1>
-          <div className="grid grid-cols-2 gap-1.5 mt-2.5">
-            {(
-              [
-                ['custom', 'Custom Spatial'],
-                ['urban', 'Urban'],
-                ['plantation', 'Plantation'],
-                ['land', 'Land (MCE)'],
-              ] as const
-            ).map(([key, label]) => (
+          <h1 className="text-sm font-semibold text-slate-900">Analisis</h1>
+          <div className="grid grid-cols-3 gap-1 mt-2.5 bg-slate-100 p-0.5 rounded-lg">
+            {SUBMODULE_TABS.map(([key, label]) => (
               <button
                 key={key}
                 type="button"
@@ -332,17 +381,27 @@ export function AnalyzePage() {
                   setSubmodule(key);
                   setErrorMsg(null);
                 }}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                className={`px-1.5 py-1.5 rounded-md text-[11.5px] font-medium transition-colors ${
                   submodule === key
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {label}
               </button>
             ))}
           </div>
+          <p className="text-[11.5px] text-slate-500 leading-relaxed mt-2.5">
+            {SUBMODULE_INFO[submodule].body}
+          </p>
         </div>
+
+        {isBufferDemo && (submodule === 'custom' || submodule === 'urban') && !vectorResult && (
+          <div className="border-l-[3px] border-teal-500 bg-teal-50/60 rounded-r-lg px-3 py-2 text-[11.5px] text-teal-900 leading-relaxed">
+            <b>Demo buffer.</b> Titik survei contoh dan radius 1 km sudah dipilih. Klik{' '}
+            <b>Jalankan Analisis</b>, lalu <b>Tampilkan di Peta</b> untuk melihat hasilnya.
+          </div>
+        )}
 
         {(submodule === 'custom' || submodule === 'urban') && (
           <div className="space-y-3 border-t border-slate-100 pt-3">
@@ -356,7 +415,7 @@ export function AnalyzePage() {
                 className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5"
               >
                 {vectorLayers.length === 0 && (
-                  <option value="">(Buka Explore / Upload untuk memuat layer)</option>
+                  <option value="">(Belum ada layer, unggah data dulu)</option>
                 )}
                 {vectorLayers.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -405,6 +464,7 @@ export function AnalyzePage() {
                   <input
                     type="text"
                     value={filterKey}
+                    placeholder="mis. jenis_lahan"
                     onChange={(e) => setFilterKey(e.target.value)}
                     className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5"
                   />
@@ -414,6 +474,7 @@ export function AnalyzePage() {
                   <input
                     type="text"
                     value={filterValue}
+                    placeholder="mis. sawah"
                     onChange={(e) => setFilterValue(e.target.value)}
                     className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5"
                   />
@@ -686,19 +747,36 @@ export function AnalyzePage() {
           </div>
         )}
 
-        {!vectorResult && !rasterResult && !mceResult && (
+        {((submodule === 'custom' || submodule === 'urban') && !vectorResult) ||
+        (submodule === 'plantation' && !rasterResult) ||
+        (submodule === 'land' && !mceResult) ? (
           <div className="h-full flex items-center justify-center">
-            <div className="text-center max-w-sm space-y-2">
-              <div className="text-sm font-medium text-slate-700">
-                Pilih metode dan parameter di panel kiri
+            <div className="max-w-sm space-y-2.5 text-center">
+              <div className="text-sm font-semibold text-slate-800">
+                {SUBMODULE_INFO[submodule].title}
               </div>
-              <p className="text-xs text-slate-500">
-                Hasil analisis vektor, indeks spektral GeoTIFF, atau evaluasi MCE akan
-                ditampilkan di sini beserta statistik dan grafiknya.
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Atur parameter di panel kiri, lalu jalankan. Statistik, grafik, dan tombol
+                ekspor akan muncul di sini.
               </p>
+              {(submodule === 'custom' || submodule === 'urban') && !hasUserVector && (
+                <div className="pt-1 space-y-2">
+                  <p className="text-xs text-slate-500">
+                    Belum ada data Anda. Coba dulu dengan 10 titik survei contoh.
+                  </p>
+                  <button
+                    type="button"
+                    disabled={demoLoading}
+                    onClick={() => void handleLoadDemo()}
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-50"
+                  >
+                    {demoLoading ? 'Memuat…' : 'Muat data contoh'}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

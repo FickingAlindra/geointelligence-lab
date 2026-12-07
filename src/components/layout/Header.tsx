@@ -1,24 +1,17 @@
 import { NavLink } from 'react-router-dom';
 import { HelpCircle } from 'lucide-react';
 import { RegionSearchBar } from '@/components/panels/RegionSearchBar';
-
-const NAV_ITEMS = [
-  { to: '/explore', label: 'Explore' },
-  { to: '/analyze', label: 'Analyze' },
-  { to: '/compare', label: 'Compare' },
-  { to: '/data', label: 'Data' },
-  { to: '/upload', label: 'Upload' },
-  { to: '/report', label: 'Report' },
-  { to: '/docs', label: 'Docs' },
-];
+import { NAV_ITEMS } from './navItems';
 
 export function Header() {
   return (
       <header className="h-12 shrink-0 bg-white text-slate-900 border-b border-slate-200 px-4 flex items-center justify-between gap-4 z-30">
         <div className="flex items-center gap-6 min-w-0">
           <NavLink
-            to="/explore"
+            to="/"
+            end
             className="flex items-center gap-2 shrink-0 focus:outline-none group"
+            title="Beranda"
           >
             <svg
               width="20"
